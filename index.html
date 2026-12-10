@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="50 Multiple-Choice-Fragen zum Hochschulkurs Popular und Arrangement.">
+  <meta name="theme-color" content="#111522">
+  <title>Arrangieren · Kursquiz</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./questions.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <span class="brand"><span class="mark" aria-hidden="true">♬</span> Kursquiz</span>
+      <span class="course">Popular &amp; Arrangement</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home" aria-labelledby="home-title">
+      <div class="intro">
+        <div class="hero">
+          <p class="eyebrow">Musikhochschule · Wintersemester 2026/27</p>
+          <h1 id="home-title" tabindex="-1">Arrangieren<span>.</span></h1>
+          <p class="lede">Wiederhole deine Kursthemen und wende sie auf Beispiele aus den Vorträgen und Partituren an.</p>
+          <p class="hero-stats"><strong id="bank-count"></strong> Fragen <span aria-hidden="true">/</span> <strong id="topic-count"></strong> Themen</p>
+        </div>
+        <div class="setup panel">
+          <h2>Dein Durchgang</h2>
+          <fieldset id="mode">
+            <legend>Modus</legend>
+            <label class="mode"><input type="radio" name="mode" value="learn" checked>
+              <span><strong>Üben</strong><small>Erklärung nach jeder Antwort</small></span></label>
+            <label class="mode"><input type="radio" name="mode" value="test">
+              <span><strong>Selbsttest</strong><small>Lösungen nach dem Durchgang</small></span></label>
+          </fieldset>
+          <button type="button" class="primary" id="start"></button>
+          <button type="button" class="subtle" id="resume" hidden></button>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2>Themenwahl</h2>
+        <button type="button" class="subtle reset" id="all-topics" aria-pressed="true">Alle Themen</button>
+      </div>
+      <div class="topics" id="topics" role="group" aria-label="Themen für den Durchgang"></div>
+      <noscript><p>Aktiviere JavaScript in deinem Browser, um das Quiz zu starten.</p></noscript>
+    </section>
+    <section id="quiz" class="quiz-shell" hidden aria-labelledby="prompt">
+      <div class="session-bar">
+        <button type="button" class="subtle" id="pause">Zur Themenwahl</button>
+        <span id="mode-label" class="eyebrow"></span>
+      </div>
+      <div class="progress-label"><span id="position"></span><span id="completed"></span></div>
+      <progress id="progress" aria-label="Beantwortete Fragen"></progress>
+      <form class="panel quiz-panel" id="answer-form">
+        <p id="question-topic" class="eyebrow"></p>
+        <h1 id="prompt" tabindex="-1"></h1>
+        <fieldset id="options">
+          <legend class="sr-only">Wähle eine Antwort</legend>
+          <div id="option-list"></div>
+        </fieldset>
+        <div id="feedback" aria-live="polite"></div>
+        <div class="actions">
+          <button type="submit" class="primary" id="submit" disabled></button>
+          <button type="button" class="primary" id="next" hidden></button>
+        </div>
+      </form>
+    </section>
+    <section id="result" class="quiz-shell" hidden aria-labelledby="result-title">
+      <div class="panel result-panel">
+        <p class="eyebrow">Auswertung</p>
+        <h1 id="result-title" tabindex="-1">Durchgang abgeschlossen</h1>
+        <p class="score" id="score"></p>
+        <ul class="breakdown" id="breakdown"></ul>
+        <div class="actions">
+          <button type="button" class="primary" id="retry">Fehler wiederholen</button>
+          <button type="button" class="subtle" id="restart">Zur Themenwahl</button>
+        </div>
+      </div>
+      <h2 class="review-heading">Antworten und Erklärungen</h2>
+      <div id="review"></div>
+    </section>
+  </main>
+  <footer class="wrap footer">Hochschulkurs · Popular &amp; Arrangement</footer>
+</body>
+</html>
