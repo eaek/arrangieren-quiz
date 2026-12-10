@@ -85,7 +85,7 @@ function showHome() {
 function startRound(ids, mode) {
   session = {
     mode,
-    round: shuffled(ids).map((id) => ({ id, order: shuffled([0, 1, 2, 3]) })),
+    round: ids.map((id) => ({ id, order: shuffled([0, 1, 2, 3]) })),
     answers: [],
     index: 0,
   };

@@ -6,7 +6,7 @@
 
 Öffne `index.html` im Browser. Die App besteht aus HTML, CSS und JavaScript und läuft auch offline. Für das Quiz ist kein Konto erforderlich.
 
-Im Modus **Üben** erscheint die Erklärung direkt nach jeder Antwort. Im **Selbsttest** erscheinen die Lösungen in der Auswertung. Dort kannst du deine Fehler gezielt wiederholen. Fragen und Antwortoptionen werden pro Durchgang neu gemischt. Der letzte Durchgang wird, sofern der Browser lokalen Speicher zulässt, auf dem jeweiligen Gerät gespeichert.
+Im Modus **Üben** erscheint die Erklärung direkt nach jeder Antwort. Im **Selbsttest** erscheinen die Lösungen in der Auswertung. Dort kannst du deine Fehler gezielt wiederholen. Die Fragen erscheinen in der Reihenfolge des Fragenkatalogs. Nur die Antwortoptionen werden pro Durchgang gemischt. Der letzte Durchgang wird, sofern der Browser lokalen Speicher zulässt, auf dem jeweiligen Gerät gespeichert.
 
 Wähle ein Thema aus, um den Durchgang darauf einzugrenzen. Danach kannst du weitere Themen hinzufügen. **Alle Themen** setzt den Filter zurück.
 
@@ -21,7 +21,7 @@ Wähle ein Thema aus, um den Durchgang darauf einzugrenzen. Danach kannst du wei
 
 ## Fragen bearbeiten
 
-Der Fragenkatalog steht in `questions.js`. Die Eigenschaft `answer` enthält den nullbasierten Index der richtigen Option. Für bestehende Fragen sollten die IDs eindeutig bleiben. Die Reihenfolge für die Anzeige bestimmt die App.
+Der Fragenkatalog steht in `questions.js`. Die Eigenschaft `answer` enthält den nullbasierten Index der richtigen Option. Für bestehende Fragen sollten die IDs eindeutig bleiben. Die Reihenfolge der Einträge in `questions.js` bestimmt die Reihenfolge im Quiz.
 
 ## Kursgrundlage
 
