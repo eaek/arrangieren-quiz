@@ -120,3 +120,33 @@ progress::-moz-progress-bar { background: var(--accent); }
   .topics { grid-template-columns: 1fr; }
   .course { max-width: 11ch; text-align: right; line-height: 1.2; }
 }
+.question-material:empty { display: none; }
+.question-material {
+  margin-bottom: 1.05rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: .55rem;
+  background: #222b40;
+}
+.question-material p { overflow-wrap: anywhere; }
+.question-material p + p { margin-top: .5rem; }
+.rhythm-grid { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .65rem; }
+.rhythm-bar {
+  flex: 1 1 max(12rem, 38%);
+  min-width: 0;
+  padding: .52rem;
+  background: #141b2a;
+  border-radius: .55rem;
+}
+.rhythm-bar strong { display: block; margin: 0 .25rem .25rem; font-size: .9rem; }
+.rhythm-cells {
+  display: grid;
+  grid-template-columns: repeat(var(--cells), minmax(0, 1fr));
+  color: var(--muted);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+.rhythm-cell { display: grid; place-items: center; }
+.rhythm-hit, .rhythm-rest { font-size: 1.05rem; line-height: 1.25; }
+.rhythm-hit { color: var(--accent); }

@@ -1,6 +1,6 @@
 # Arrangieren · Kursquiz
 
-50 Fragen zu acht Themen aus dem Hochschulkurs Popular & Arrangement. Jede Frage hat vier Antwortmöglichkeiten, eine richtige Lösung, eine kurze Erklärung und eine Fundstelle in den Kursunterlagen.
+50 Fragen zu acht Themen aus dem Hochschulkurs Popular & Arrangement. Jede Frage hat vier Antwortmöglichkeiten, eine richtige Lösung und eine kurze Erklärung. Alle nötigen Beispiele stehen direkt in der Frage. Die Fundstellen in der Auswertung dienen zur Vertiefung.
 
 ## Lokal starten
 

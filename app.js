@@ -4,7 +4,7 @@ const byId = (id) => document.getElementById(id);
 const questionById = new Map(questions.map((question) => [question.id, question]));
 const topicKeys = Object.keys(topics);
 const selectedTopics = new Set(topicKeys);
-const storageKey = "arrangieren-kursquiz-v1:" + location.pathname;
+const storageKey = "arrangieren-kursquiz-v2:" + location.pathname;
 const letters = ["A", "B", "C", "D"];
 let session = loadSession();
 
@@ -93,6 +93,36 @@ function startRound(ids, mode) {
   renderRound();
 }
 
+function questionMaterial(question) {
+  const block = element("div", "", "question-material");
+  for (const paragraph of question.context || []) block.append(element("p", paragraph));
+  if (question.rhythm) {
+    const grid = element("div", "", "rhythm-grid");
+    for (const [index, slots] of question.rhythm.entries()) {
+      const label = slots.length === 6 ? `Takt ${index + 1}` : "Compás";
+      const bar = element("div", "", "rhythm-bar");
+      const cells = element("div", "", "rhythm-cells");
+      cells.style.setProperty("--cells", slots.length);
+      cells.setAttribute("role", "img");
+      cells.setAttribute("aria-label", slots.map((hit, position) =>
+        `${position + 1} ${hit ? "Schlag" : "Pause"}`).join(", "));
+      for (const [position, hit] of slots.entries()) {
+        const cell = element("span", "", "rhythm-cell");
+        cell.setAttribute("aria-hidden", "true");
+        cell.append(
+          element("span", hit ? "●" : "–", hit ? "rhythm-hit" : "rhythm-rest"),
+          element("span", position + 1),
+        );
+        cells.append(cell);
+      }
+      bar.append(element("strong", label), cells);
+      grid.append(bar);
+    }
+    block.append(grid);
+  }
+  return block;
+}
+
 function renderRound() {
   if (session.index === session.round.length) {
     renderResult();
@@ -107,6 +137,7 @@ function renderRound() {
   updateProgress();
   byId("question-topic").textContent = topics[question.topic].title;
   byId("prompt").textContent = question.prompt;
+  byId("question-material").replaceChildren(questionMaterial(question));
   byId("feedback").replaceChildren();
   byId("option-list").replaceChildren(...item.order.map((option, position) => {
     const label = element("label", "", "option");
@@ -183,6 +214,7 @@ function renderResult() {
     );
     const body = element("div", "", "review-body");
     body.append(
+      questionMaterial(question),
       element("p", "Deine Antwort · " + question.options[answer]),
       element("p", "Lösung · " + question.options[question.answer]),
       element("p", question.explanation),
